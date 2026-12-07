@@ -42,16 +42,16 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const settings = await getSettings();
   const ui = t(locale);
 
-  // Brand colors from Global Settings override the CSS variables at runtime
-  const c = asObject(settings["brand.colors"]);
-  const hex = (v: unknown) => (/^#[0-9a-f]{6}$/i.test(s(v)) ? s(v) : undefined);
-  const theme: Record<string, string> = {};
-  if (hex(c.background)) theme["--color-bg"] = hex(c.background)!;
-  if (hex(c.surface)) theme["--color-surface"] = hex(c.surface)!;
-  if (hex(c.card)) theme["--color-card"] = hex(c.card)!;
-  if (hex(c.purple)) theme["--color-brand"] = hex(c.purple)!;
-  if (hex(c.purple_light)) theme["--color-brand-light"] = hex(c.purple_light)!;
-  if (hex(c.muted)) theme["--color-muted"] = hex(c.muted)!;
+  // Force white + blue brand (requested site palette)
+  const theme: Record<string, string> = {
+    "--color-bg": "#FFFFFF",
+    "--color-surface": "#FFFFFF",
+    "--color-card": "#FFFFFF",
+    "--color-brand": "#2563EB",
+    "--color-brand-light": "#3B82F6",
+    "--color-muted": "#64748B",
+    "--color-ink": "#0A0A0A",
+  };
 
   return (
     <html lang={locale} dir={dirOf(locale)} style={theme as React.CSSProperties}>
